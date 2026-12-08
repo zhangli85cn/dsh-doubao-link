@@ -1,0 +1,25 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="doubao-bud-shade" x1="12" y1="12" x2="24" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F8AF0"/>
+      <stop offset="100%" stop-color="#2E5FBF"/>
+    </linearGradient>
+    <clipPath id="doubao-bud-clip">
+      <circle cx="18" cy="19.5" r="9.5"/>
+    </clipPath>
+  </defs>
+  <!-- 豆包：一颗发芽的豆子 —— 圆形种子 + 顶部嫩芽，表示“派工出去干活” -->
+  <circle cx="18" cy="19.5" r="9.5" fill="url(#doubao-bud-shade)"/>
+  <!-- 芽尖从豆子顶部探出，左右两片叶 -->
+  <path d="M18 10.5c0-2.2 1.4-3.9 3.3-4.3-.2 2.1-1.4 3.8-3.3 4.3Z" fill="#5FD0A0"/>
+  <path d="M18 10.5c0-2.2-1.4-3.9-3.3-4.3.2 2.1 1.4 3.8 3.3 4.3Z" fill="#8AE3BC"/>
+  <!-- 豆子里的高光，避免死板 -->
+  <ellipse cx="14.2" cy="15.4" rx="2.4" ry="1.7" fill="#FFFFFF" fill-opacity="0.20"/>
+  <!-- ACP 的双向箭头：暗示它是可对话的子代理 -->
+  <g clip-path="url(#doubao-bud-clip)" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95">
+    <path d="M13.2 20.6h9.6"/>
+    <path d="M20.6 18.3l2.3 2.3-2.3 2.3"/>
+    <path d="M22.8 25.2h-9.6" opacity="0.6"/>
+    <path d="M15.4 22.9l-2.3 2.3 2.3 2.3" opacity="0.6"/>
+  </g>
+</svg>

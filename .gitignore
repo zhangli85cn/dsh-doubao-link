@@ -1,0 +1,7 @@
+node_modules/
+.backup/
+.doubao-attachments/
+*.tgz
+.DS_Store
+npm-debug.log*
+*.log

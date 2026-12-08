@@ -1,0 +1,97 @@
+{
+  "name": "dsh-doubao-link",
+  "displayName": "Doubao Link",
+  "version": "0.1.0",
+  "description": "Use the locally signed-in Doubao CLI as a DSH main-model provider: live model catalog, ACP streaming with per-model reasoning effort, image attachments, and an optional reverse MCP bridge so DSH tools run under the host's approvals. Cross-platform, no browser sign-in required.",
+  "type": "module",
+  "license": "MIT",
+  "author": "dsh-doubao-link contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhangli85cn/dsh-doubao-link.git"
+  },
+  "homepage": "https://github.com/zhangli85cn/dsh-doubao-link#readme",
+  "bugs": {
+    "url": "https://github.com/zhangli85cn/dsh-doubao-link/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "doubao",
+    "豆包",
+    "llm-provider",
+    "acp"
+  ],
+  "icon": "./icon.svg",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "client",
+    "locale",
+    "docs/USAGE.zh.md",
+    "docs/DETAIL.md",
+    "docs/DETAIL.zh.md",
+    "docs/TROUBLESHOOTING.md",
+    "docs/assets",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "screenshots.json"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1-rc.1 <5.0.0",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.5 <0.3.0-0",
+    "@deepseek-ai/dsh-session": ">=0.2.2-rc.5 <0.3.0-0",
+    "react": "^18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-session": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/index.js && node --check src/adapter.js && node --check src/doubao/acp.mjs && node --check src/doubao/pool.mjs && node --check src/doubao/stream.mjs && node --check src/doubao/render.mjs && node --check src/doubao/catalog.mjs && node --check client/client.js && node --check src/doubao/images.mjs && node --check src/doubao/bridge.mjs && node --check src/doubao/mcp-server.mjs",
+    "check:publish": "node scripts/publish-check.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  }
+}

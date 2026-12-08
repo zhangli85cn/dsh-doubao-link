@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Doubao link",
+    "description": "Use the locally signed-in Doubao CLI (@bytedance/doubao-cli) as a DSH main-model provider: live model catalog, streaming replies with reasoning deltas, image attachments, and an optional reverse tool bridge. Reuses the CLI session, no extra sign-in.",
+    "detail": "docs/DETAIL.md"
+  }
+}

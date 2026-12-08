@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "豆包接入（provider）",
+    "description": "把本机登录的豆包（@bytedance/doubao-cli）接成 DSH 主模型 provider。实时读取模型目录，支持流式回答、思考增量、发图与可选的反向工具桥，复用 CLI 登录态，无需额外扫码。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

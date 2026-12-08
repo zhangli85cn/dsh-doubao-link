@@ -1,0 +1,26 @@
+# dsh-doubao-link —— 把豆包接成 DSH 主模型 provider。
+#
+# 与子代理插件不同：这里只 insert 自己一行，绝不覆盖 subagent-acp-resume。
+# provider 路由 (doubao) 与现有 ACP 子代理后端可以并存。
+- insert:
+    - id: dsh-doubao-link
+      name: dsh-doubao-link
+      config:
+        # doubao 可执行文件；PATH 兜底由 src/shared/bin-dirs.mjs 处理。
+        command: !!js "process.env.DSH_DOUBAO_LINK_BIN ?? 'doubao'"
+        # 模型目录超时（毫秒）：必须盖过冷启动可能空转的 25 秒，且与 schema 默认（45000）保持一致
+        catalogTimeoutMs: !!js "Number(process.env.DSH_DOUBAO_LINK_CATALOG_TIMEOUT_MS ?? 45000)"
+        # 豆包内置工具的许可策略：allow-all（默认，不受 DSH 审批约束）| auto-read | reject
+        permissionPolicy: !!js "process.env.DSH_DOUBAO_LINK_PERMISSION_POLICY ?? 'allow-all'"
+        # 反向 MCP 桥：把 DSH 工具交给宿主执行（缺省关）
+        toolBridge: !!js "process.env.DSH_DOUBAO_LINK_TOOL_BRIDGE === '1'"
+        # 桥暴露的工具白名单（逗号分隔）
+        toolBridgeAllowlist: !!js "(process.env.DSH_DOUBAO_LINK_TOOL_BRIDGE_TOOLS ?? 'read,grep,glob,bash,write,edit').split(',').map(s => s.trim()).filter(Boolean)"
+        # 声明上下文窗口；0 = 不声明
+        contextWindow: !!js "Number(process.env.DSH_DOUBAO_LINK_CONTEXT_WINDOW ?? 0)"
+        # 是否把工具活动压成一行文本说明
+        showToolActivity: !!js "process.env.DSH_DOUBAO_LINK_SHOW_TOOLS !== '0'"
+        # 输入框下方的豆包用量行（浏览器侧，字符启发式估算）
+        showUsagePill: !!js "process.env.DSH_DOUBAO_LINK_USAGE_PILL !== '0'"
+        # 估算折算率：每 1K tokens 记多少积分；0 = 不折算（显示「积分未提供」）
+        creditPerKToken: !!js "Number(process.env.DSH_DOUBAO_LINK_CREDIT_PER_KTOKEN ?? 0)"
