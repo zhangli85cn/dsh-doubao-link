@@ -444,3 +444,19 @@ POST /api/llm/listProviders
 - 未完成：市场截图（`docs/assets/` + `screenshots.json`）。本环境 BUA 未初始化、Chrome DevTools
   无可用工具，需另想办法抓 DSH 页面。
 - 校验：`npm test` 73/73、`npm run check` exit 0、`npm pack` 内容符合预期、JSON 全部可解析。
+
+### 17. 发布材料第 2 步 + 仓库上线（23:50）
+
+- 截图：用户提供两张 DSH 页面截图，已清理 macOS 临时文件、统一命名为
+  `docs/assets/dsh-doubao-link-{model-picker,tool-cards}.png`（1600 宽）；
+  `screenshots.json` 列出两条，README 中英各自引用。
+- 图标：`icon.svg` 用 Chrome headless 以 180×180 重绘成 `docs/assets/icon-180.png`（透明底，7.8 KB）。
+- 新增 `scripts/publish-check.mjs`（`npm run check:publish`，19 项）：包身份、patch、main、
+  LICENSE、市场材料、打包边界、公开文本本机路径。首跑抓到 TROUBLESHOOTING 三处 `launcher.sh`
+  与 `~/share` 残留，已改通用措辞。
+- 新增 `market/zhangli85cn__dsh-doubao-link.yml`（category `model`，icon 走 raw 位图，
+  tarball 钉 `v0.1.0`）与 `docs/PUBLISH.md`（npm / 市场投稿 / 时间窗 / 回滚）。
+- `git init -b main` → 提交 `379da97`（51 文件 / 8837 行）、`62aeaa6`；已推送 public 仓库；
+  topic `dsh-plugin` / `deepseek-harness` / `doubao`；Release `v0.1.0` + 441,972 B tarball。
+- 未做：npm 发布（`npm whoami` 为 `ENEEDAUTH`，且本机 registry 是 npmmirror）。
+- 时间窗：市场要求仓库满 1 天，`2026-12-09 23:24`（CST）之后才能投稿。

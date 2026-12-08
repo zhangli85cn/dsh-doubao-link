@@ -1,6 +1,6 @@
 # 现状与待办（接手入口）
 
-> 最后更新：2026-12-08 23:15。**新会话从这里开始读，不要从 HANDOFF §11–§13 开始**
+> 最后更新：2026-12-08 23:50。**新会话从这里开始读，不要从 HANDOFF §11–§13 开始**
 > （那几节是历史快照）。代码事实以本文件为准；本文件与代码冲突时，先跑一次 `npm test`
 > 再改本文件。
 
@@ -22,9 +22,14 @@
   已改回 45000，并新增 `test/config-drift.test.mjs` 两例守卫（patch 兜底值必须等于 schema 默认且 >25000）。
 - 速度现状（实测，见 LESSONS #54）：单轮首字 4.2–7.5 秒、整轮 6.0–9.3 秒，全部来自豆包后端；
   进程 `initialize` 现在只要 0.27–0.33 秒，插件层没有可砍的等待。
-- 发布准备（23:10，第 1 步完成 6/7）：包元数据、`LICENSE`、`CHANGELOG`、`README.en.md`、
-  发布物裁剪、locale 文案均已就绪；**市场截图 + `screenshots.json` 未完成**（本环境浏览器
-  自动化不可用）。GitHub 仓库尚未创建，npm 尚未登录，均属发布前动作。
+- 发布准备（23:50，第 1、2 步完成）：
+  - 仓库已上线：`github.com/zhangli85cn/dsh-doubao-link`（public，topic `dsh-plugin`），
+    首个提交 `379da97`；`v0.1.0` Release 带 `dsh-doubao-link-0.1.0.tgz`。
+  - 市场材料齐：两张截图 + `docs/assets/icon-180.png` + `screenshots.json`；
+    投稿文件 `market/zhangli85cn__dsh-doubao-link.yml`（`category: model`）。
+  - 发布闸门 `npm run check:publish`：19 项全过（含「公开文本不含本机路径」）。
+  - **待用户操作**：npm 未登录（本机 registry 是 npmmirror，不能发新包）。
+  - **待时间窗**：市场要求仓库满 1 天，`2026-12-09 23:24` 之后才能提 PR。
 
 ---
 
