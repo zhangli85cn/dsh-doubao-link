@@ -468,7 +468,7 @@ POST /api/llm/listProviders
 
 **今晚又核过一遍（都是真跑出来的）**
 
-- 远端：`origin/main` = `18e81a9`（补了 PUBLISH 的 npm 说明），tag `v0.1.0` = `379da97`，仓库 PUBLIC，
+- 远端：`origin/main` 与本地同步（以 `git log -1` 为准），tag `v0.1.0` = `379da97`，仓库 PUBLIC，
   topic 三个齐；`gh repo view` 的 `createdAt` = 2026-12-08T15:24:39Z（= 23:24:39 CST）。
 - Release：资产 441,972 B、sha256 `2e641ef4…`；下载后 `tar tzf` 是 29 条、`package/` 前缀，
   含 `docs/assets/*.png` 与 `screenshots.json` —— 拿这个包能装。
@@ -496,7 +496,8 @@ POST /api/llm/listProviders
 
 **这台机器上的两个环境坑**
 
-- 本会话的沙箱只把 `docs/PUBLISH.md` 列为 doubao-link 内可写，其余文件（含 `HANDOFF.md`、
-  `.git/`）要提权才能改；`git add/commit/push` 与 `git fetch` 都会因为写 `.git/index.lock`、
-  `.git/FETCH_HEAD` 报「权限不够」，需要带提权重试，不是仓库坏了。
+- 本会话里改文件（Edit/Write）是正常的；但 **Bash 里的 git 命令会因写 `.git/index.lock`、
+  `.git/FETCH_HEAD` 报「权限不够」**（`git add/commit/push`、`git fetch --tags` 都中招），
+  需要带 `sandbox_permissions: require_escalated` 重试一次，不是仓库坏了。
+- 因此**本地暂时没有 `v0.1.0` 标签**（远端有，`git ls-remote` 能看到）；`git tag` 为空属正常。
 - `npm whoami` 在本机永远 `ENEEDAUTH`，别把它当成「包已存在」的判断依据。

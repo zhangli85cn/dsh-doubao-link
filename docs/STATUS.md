@@ -24,7 +24,7 @@
   进程 `initialize` 现在只要 0.27–0.33 秒，插件层没有可砍的等待。
 - 发布准备（23:55，第 1、2 步完成，渠道已核验）：
   - 仓库已上线：`github.com/zhangli85cn/dsh-doubao-link`（public，topic `dsh-plugin`），
-    远端 `main` = `18e81a9`，tag `v0.1.0` = `379da97`；仓库创建于 2026-12-08 23:24:39（CST）。
+    远端 `main` 与本地同步（`git log -1` 为准），tag `v0.1.0` = `379da97`；仓库创建于 2026-12-08 23:24:39（CST）。
   - Release 资产实测可下：441,972 B、sha256 `2e641ef4…`、29 条 `package/` 前缀内容，含三张图与
     `screenshots.json`；`icon-180.png` 的 raw 链接 HTTP 200。
   - 市场材料齐：两张截图 + `docs/assets/icon-180.png` + `screenshots.json`；
