@@ -227,7 +227,25 @@ grep -n 'terminal-controller' ~/.dsh/profiles/web/cordis.patch.yml
 
 ---
 
-## 模型选了但不生效
+## 发布相关：市场里搜不到，或 PR 被 CI 打回
+
+**症状一：网页列表里有条目，但客户端「插件 → 发现」搜不到。**
+
+不是写错，是两套数据源：PR 只负责 README 列表，客户端索引读 npm 上的 `dsh-plugin-catalog`，
+只收**已发布到 npm、有明确版本**的包。先 `npm publish`，再看索引（LESSONS #59）。
+
+**症状二：PR 的 CI 打红叉。**
+
+按顺序自查：文件名是否为 `owner__repo.yml`；`url` 是不是 `https://github.com/owner/repo`；
+`category` 在 22 个枚举里（本项目 `model`）；`description.en` 是否单行且以句号结尾；
+`icon` 是否是 GitHub 上的 png/jpg/webp（**矢量不收**）；仓库是否满 1 天、有没有 `dsh-plugin` topic。
+
+**症状三：README 里的截图带了本机路径 / 别的项目名。**
+
+闸门只扫文本，图要人眼过（LESSONS #60）：绝对路径、用户名、端口、其他项目名、真实会话内容、
+四角的状态栏都看一遍，改完不要只信 `check:publish` 的绿灯。
+
+
 
 按这三处查，缺一不可：
 

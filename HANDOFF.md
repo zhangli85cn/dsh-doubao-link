@@ -460,3 +460,43 @@ POST /api/llm/listProviders
   topic `dsh-plugin` / `deepseek-harness` / `doubao`；Release `v0.1.0` + 441,972 B tarball。
 - 未做：npm 发布（`npm whoami` 为 `ENEEDAUTH`，且本机 registry 是 npmmirror）。
 - 时间窗：市场要求仓库满 1 天，`2026-12-09 23:24`（CST）之后才能投稿。
+
+### 18. 2026-12-08 23:55 交接（明天从这里开始）
+
+**一句话**：代码与发布材料都已就绪，73 例全绿、发布闸门 19 项 `READY`；剩下三件事都需要你点头/给凭据，
+没有任何一件是「代码还没写完」。
+
+**今晚又核过一遍（都是真跑出来的）**
+
+- 远端：`origin/main` = `18e81a9`（补了 PUBLISH 的 npm 说明），tag `v0.1.0` = `379da97`，仓库 PUBLIC，
+  topic 三个齐；`gh repo view` 的 `createdAt` = 2026-12-08T15:24:39Z（= 23:24:39 CST）。
+- Release：资产 441,972 B、sha256 `2e641ef4…`；下载后 `tar tzf` 是 29 条、`package/` 前缀，
+  含 `docs/assets/*.png` 与 `screenshots.json` —— 拿这个包能装。
+- 图标 raw 链接：HTTP 200、`image/png`、7,852 B（180×180）。
+- 截图：1600×865 与 1600×925；中英 README 各引用两张，`screenshots.json` 同一组路径。
+- 闸门：`npm test` 73/73、`npm run check:publish` 19 项 `READY`。
+
+**明天三件事（按建议顺序）**
+
+1. **先处理截图（10 分钟）**：`docs/assets/dsh-doubao-link-tool-cards.png` 里有两行
+   `/home/lee/share/doubao-acp/plugin`，会公开在 GitHub 首页；`model-picker` 那张滚在列表中段，
+   只看见 9 个、看不出「18 个」。见 LESSONS #60。要么重截（顶部 + 真正的工具卡/用量行），
+   要么我按你指定区域打码（原图另存）。
+2. **npm 发布（需要你）**：市场索引 `dsh-plugin-catalog` 只收 npm 上已发布、有明确版本的包，
+   只投 PR 会「列表里有、市场里搜不到」（LESSONS #59）。本机 `registry` 是 npmmirror 且未登录，
+   需要 `npm adduser`（或给 token）+ `npm publish --registry https://registry.npmjs.org`，
+   然后按 `docs/PUBLISH.md` §2 的三步产物核验。
+3. **提 PR（2026-12-09 23:24 CST 之后）**：把 `market/zhangli85cn__dsh-doubao-link.yml`
+   复制成市场仓库的 `data/plugins/zhangli85cn__dsh-doubao-link.yml`，只提交这一个文件。
+   规则已逐条对过（LESSONS #59），我们的条目全过。仓库满 1 天才会过 CI。
+
+**可选，不急**：第 3 步（`doctor` 自检命令 + 设置卡片 + i18n 迁移）；`tarball` 字段是否保留
+（CI 允许，但它是给「无法从源码安装」用的，我们能用源码装）；`src/doubao/catalog.mjs:127`
+的 `?? 20_000` 是否一并对齐 45000。
+
+**这台机器上的两个环境坑**
+
+- 本会话的沙箱只把 `docs/PUBLISH.md` 列为 doubao-link 内可写，其余文件（含 `HANDOFF.md`、
+  `.git/`）要提权才能改；`git add/commit/push` 与 `git fetch` 都会因为写 `.git/index.lock`、
+  `.git/FETCH_HEAD` 报「权限不够」，需要带提权重试，不是仓库坏了。
+- `npm whoami` 在本机永远 `ENEEDAUTH`，别把它当成「包已存在」的判断依据。

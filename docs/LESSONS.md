@@ -1108,3 +1108,56 @@ grep "registration end, connected=" ~/.local/share/doubao_cli/logs/native/doubao
 
 **本次闭环**：15:47 重启 `dsh web` 后 socket 重建，最近 6 次注册 1–35ms，`acp serve` 从 9 个降到 2 个；
 插件侧也加了 45 秒超时兜住这个窗口（#53），所以即使再空转，也不会立刻缩水成 8 个模型。
+
+### 59. 2026-12-08 上架市场的两条硬约束：索引只收 npm 包、仓库满 1 天
+
+**现象（差点踩）**：README 列表条目已经写好，直觉是「开个 PR 就上架了」。实际上
+`awesome-dsh-plugin` 有两套互不相干的数据源：
+
+| 数据源 | 怎么进 | 收录条件 |
+|---|---|---|
+| README 列表（`README.md` / `README.zh.md`） | PR 加一个 `data/plugins/<owner>__<repo>.yml` | 仓库能装、描述属实、`dsh-plugin` topic、创建满 1 天 |
+| 客户端「插件 → 发现 → 索引源」 | npm 包 `dsh-plugin-catalog` 里的 `index.json`（format 1） | **已在 npm 发布、有明确版本** |
+
+也就是说：只投 PR 不发 npm，条目会出现在网页列表里，但市场里搜不到、装不上。官方原文是
+「索引收录在 npm 上发布、有明确版本的插件；仅 GitHub 的条目仍可用每个插件旁边的命令安装」。
+
+**CI 自动查的项（写死对照）**：`filename` = url 推出的 slug（`owner__repo.yml`）；`url` 必须是
+`https://github.com/owner/repo`；`category` 必须是 22 个枚举之一（本项目用 `model`）；
+`description.en` 必填、单行、以句号结尾；`icon` 出现时必须是 GitHub 图床上的位图（png/jpg/webp，
+**不收矢量**）；`tarball` 出现时必须是 GitHub Release 的 `.tgz`；一个 PR 最多 3 条；README 不许手改。
+人工只看两件事：描述是否属实、分类是否贴合。
+
+**判定命令**
+
+```bash
+gh repo view zhangli85cn/dsh-doubao-link --json createdAt,repositoryTopics,visibility
+npm config get registry          # 本机是 registry.npmmirror.com → 镜像站不能发新包
+npm whoami                       # ENEEDAUTH = 没登录，别据此判断「包已存在」
+```
+
+**结论**：发布顺序固定为 **npm publish → 等仓库满 1 天 → 提 PR**。本项目的窗是
+`2026-12-09 23:24`（CST）之后。仓库漏 topic 或只声明 `dsh.client`（没有 `dsh.bundle`）是最常见的两种被拒，
+我们两项都满足。
+
+### 60. 2026-12-08 公开截图也会泄密：发布闸门只扫文本，不扫图
+
+**现象**：审核市场截图时发现 `docs/assets/dsh-doubao-link-tool-cards.png` 里有两行完整路径
+`/home/lee/share/doubao-acp/plugin`，还带另一个项目的名字；另一张 `model-picker.png` 滚在列表中段，
+18 个模型里只看得见 9 个，读者无法从图上确认「Doubao 分组有 18 个模型」。
+
+**为什么闸门没拦住**：`scripts/publish-check.mjs` 的「公开文本不含本机绝对路径」只读**文本**文件与
+打包清单，PNG 不在扫描范围；而截图的传播面比文本更广——它会进 GitHub 首页、市场卡片、npm 页面。
+
+**截图审查清单（每次上架前逐张过）**
+
+1. 有没有绝对路径、用户名、主机名、局域网 IP、端口、token；
+2. 有没有出现**别的项目**的名字或配置页（这次就带了 `doubao-acp`）；
+3. 有没有真实会话内容、报错栈、内部备注；
+4. 画面能否支撑文案里的数字（写「18 个模型」就要让 18 个都在图里，或滚到顶部）；
+5. 四角信息栏最容易漏：底部状态栏、右上角面板、输入框占位文案。
+
+**教训**：把截图当成和 README 一样的公开产物来审。判据很简单——一个陌生人能否从这张图推出你的
+机器结构或工作习惯。改图后闸门仍会绿，所以这一条永远需要人眼，不能只靠脚本。
+
+

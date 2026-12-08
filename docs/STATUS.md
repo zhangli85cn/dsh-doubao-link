@@ -1,6 +1,6 @@
 # 现状与待办（接手入口）
 
-> 最后更新：2026-12-08 23:50。**新会话从这里开始读，不要从 HANDOFF §11–§13 开始**
+> 最后更新：2026-12-08 23:55。**新会话从这里开始读，不要从 HANDOFF §11–§13 开始**
 > （那几节是历史快照）。代码事实以本文件为准；本文件与代码冲突时，先跑一次 `npm test`
 > 再改本文件。
 
@@ -22,14 +22,19 @@
   已改回 45000，并新增 `test/config-drift.test.mjs` 两例守卫（patch 兜底值必须等于 schema 默认且 >25000）。
 - 速度现状（实测，见 LESSONS #54）：单轮首字 4.2–7.5 秒、整轮 6.0–9.3 秒，全部来自豆包后端；
   进程 `initialize` 现在只要 0.27–0.33 秒，插件层没有可砍的等待。
-- 发布准备（23:50，第 1、2 步完成）：
+- 发布准备（23:55，第 1、2 步完成，渠道已核验）：
   - 仓库已上线：`github.com/zhangli85cn/dsh-doubao-link`（public，topic `dsh-plugin`），
-    首个提交 `379da97`；`v0.1.0` Release 带 `dsh-doubao-link-0.1.0.tgz`。
+    远端 `main` = `18e81a9`，tag `v0.1.0` = `379da97`；仓库创建于 2026-12-08 23:24:39（CST）。
+  - Release 资产实测可下：441,972 B、sha256 `2e641ef4…`、29 条 `package/` 前缀内容，含三张图与
+    `screenshots.json`；`icon-180.png` 的 raw 链接 HTTP 200。
   - 市场材料齐：两张截图 + `docs/assets/icon-180.png` + `screenshots.json`；
-    投稿文件 `market/zhangli85cn__dsh-doubao-link.yml`（`category: model`）。
+    投稿文件 `market/zhangli85cn__dsh-doubao-link.yml`（`category: model`），投稿规则逐条对过（LESSONS #59）。
   - 发布闸门 `npm run check:publish`：19 项全过（含「公开文本不含本机路径」）。
-  - **待用户操作**：npm 未登录（本机 registry 是 npmmirror，不能发新包）。
-  - **待时间窗**：市场要求仓库满 1 天，`2026-12-09 23:24` 之后才能提 PR。
+  - **已知缺陷（上架前要处理）**：`tool-cards` 截图含本机路径 `/home/lee/share/doubao-acp/plugin`；
+    `model-picker` 滚在列表中段，只显示 9 个模型（LESSONS #60）。
+  - **必须补的一步**：市场索引只收 npm 已发布、有明确版本的包 → 只投 PR 会「列表里有、市场里搜不到」。
+    本机 registry 是 npmmirror 且未登录，需 `npm adduser` + `npm publish --registry https://registry.npmjs.org`。
+  - **待时间窗**：市场要求仓库满 1 天，`2026-12-09 23:24`（CST）之后才能提 PR。
 
 ---
 
@@ -56,6 +61,21 @@
 ---
 
 ## 2. 待办（按优先级，带验收标准）
+
+### P0 —— 上架前两件外部动作（都卡在用户/凭据，不是代码）
+
+1. **截图清理或重截**（LESSONS #60）
+   - 现状：`docs/assets/dsh-doubao-link-tool-cards.png` 有两行 `/home/lee/share/doubao-acp/plugin`；
+     `model-picker.png` 停在列表中段，只看得见 9 个模型。两图都会进 GitHub 首页与市场卡片。
+   - 做法：重截（列表滚到顶部、第二张换成真正的工具卡 + 用量行），或按指定区域打码并保留原图。
+   - 验收：图里没有任何可识别本机路径/用户名/其他项目名；陌生人能看出 Doubao 分组存在。
+   - 改完重跑 `npm run check:publish`（它只扫文本，图仍要人眼过一遍）。
+2. **npm 发布**（LESSONS #59：索引只收 npm 包）
+   - 现状：`npm whoami` = `ENEEDAUTH`，`registry` = `registry.npmmirror.com`（镜像站不能发新包）。
+   - 做法：`npm adduser --registry https://registry.npmjs.org` → `npm publish --registry https://registry.npmjs.org`。
+   - 验收：`curl -s https://registry.npmjs.org/dsh-doubao-link | jq '.["dist-tags"].latest'` 为 `0.1.0`，
+     tarball 可下载，干净 profile 能 `dsh plugin add dsh-doubao-link`。
+   - 之后才提 PR：`2026-12-09 23:24`（CST）之后，见 `docs/PUBLISH.md` §3。
 
 ### P1 —— 浏览器端开桥验收（唯一挡在「与 AGY/WorkBuddy 等价」前面的东西）
 
@@ -191,6 +211,10 @@ src/doubao/bridge.mjs       宿主侧反向桥（token、步骤工具清单、to
 src/doubao/mcp-server.mjs   豆包拉起的 stdio MCP server
 src/shared/bin-dirs.mjs     PATH 兜底
 client/client.js            用量行（composer.dock）+ doubao-tool 卡片节点
+market/zhangli85cn__dsh-doubao-link.yml  市场投稿条目（`category: model`，投 PR 用）
+scripts/publish-check.mjs     发布闸门（`npm run check:publish`，19 项只读检查）
+docs/PUBLISH.md               npm 发布 / 市场投稿 / 时间窗 / 回滚
+docs/assets/                  市场截图（1600 宽）+ icon-180.png（180×180 透明底）
 test/*.test.mjs             73 例（目录 12 / adapter 12 / 流式 19 / 客户端 10 / 桥 3 / 卡片 3 / 图片 4 / 会话池 4 / 注入 4 / 配置 2）
 test/fixtures/fake-acp.mjs  假 ACP server，跑测试不碰真豆包、不联网、不花钱
 ```
@@ -216,7 +240,10 @@ test/fixtures/fake-acp.mjs  假 ACP server，跑测试不碰真豆包、不联�
 ## 7. 新会话第一句（可直接复制）
 
 > 工作目录 `/home/lee/share/doubao-link`，先读 `docs/STATUS.md` 和 `docs/LESSONS.md` 第九节
-> （#31–#58）。先跑 `npm test`（应 73 例全绿）和 `npm run check`（退出码 0）确认基线，
-> 然后从 STATUS.md 第 2 节的 P1 往下做：开 `toolBridge` 后在浏览器里验收审批弹窗和工具卡。
+> （#31–#60）。先跑 `npm test`（应 73 例全绿）、`npm run check`（退出码 0）、
+> `npm run check:publish`（19 项 READY）确认基线，然后从 STATUS.md 第 2 节的 P0 做起：
+> ① 换掉/打码两张市场截图（LESSONS #60）；② 等用户给 npm 凭据后 `npm publish`（LESSONS #59）；
+> ③ `2026-12-09 23:24`（CST）之后再把 `market/*.yml` 投进 awesome-dsh-plugin。
+> 代码侧再做 P1（浏览器里验审批弹窗与工具卡）。
 > 硬约束：不改 `/home/lee/share/doubao-acp/` 的任何文件；不覆盖 `subagent-acp-resume`；
 > 不伪造 `tool/call`；只认实测证据，贴命令和原始输出。

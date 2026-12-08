@@ -21,6 +21,10 @@ npm run check:publish # 包元数据 / 市场材料 / 发布物边界 / 本机�
 
 任何一项失败都会打印 `✗ 具体项 —— 原因` 并以 1 退出。全通过才是 `READY`。
 
+**闸门看不到图**：它只扫文本与打包清单，PNG 里可能带着本机路径、用户名、别的项目名、真实会话内容。
+每次上架前按 LESSONS #60 的五条清单逐张人眼过一遍 —— 仓库首页和市场卡片展示的就是这几张图，
+传播面比 README 更大。
+
 ## 1. GitHub
 
 仓库：`https://github.com/zhangli85cn/dsh-doubao-link`
@@ -68,7 +72,11 @@ dsh plugin --profile verify add dsh-doubao-link
 3. 在该仓库里跑 `npm ci && node scripts/generate-readme.mjs` 做本地预检（它会跑 CI 那套校验）；
 4. 只提交这一个文件，开 PR。**不要手改 README**，README 由脚本生成。
 
-会自动检查：`dsh.bundle` 能从仓库 `package.json` 读到、仓库创建满 **1 天**、`dsh-plugin` topic、描述单行、分类合法、图标是 GitHub 上的位图。人工会核对描述是否与代码一致——所以条目里不写模型数量、不写"最强"这类词。
+会自动检查：`dsh.bundle` 能从仓库 `package.json` 读到、仓库创建满 **1 天**、`dsh-plugin` topic、描述单行、分类合法、图标是 GitHub 上的位图；**一个 PR 最多 3 条**（我们只投 1 条）。人工会核对描述是否与代码一致——所以条目里不写模型数量、不写"最强"这类词。
+
+条目里的 `tarball` 是可选项，本意是给「无法从源码安装」的插件用；本项目能直接用仓库源码安装，保留它是为了照顾不方便 clone 的环境，CI 允许。若评审觉得冗余，删掉这一行即可，不影响安装。
+
+**顺序不能颠倒**：PR 只进 README 列表；客户端市场读的是 npm 上的 `dsh-plugin-catalog/index.json`，只收 npm 已发布、有明确版本的包（见 §2 与 LESSONS #59）。所以先发 npm，再提 PR。
 
 仓库创建于 `2026-12-08 23:24`（CST），满一天是 `2026-12-09 23:24` 之后，早于这个时间提交会被 CI 直接拒。
 
