@@ -32,6 +32,8 @@ npm run check:publish # 包元数据 / 市场材料 / 发布物边界 / 本机�
 
 ## 2. npm
 
+**为什么必须先发 npm**：`awesome-dsh-plugin` 的 README 列表与市场索引用的是两套数据。README 条目靠 PR 合并，一看 GitHub 仓库即可；而 `dsh` 客户端「插件 → 发现 → 索引源」读的是 npm 上的 `dsh-plugin-catalog`（format 1 的 `index.json`），**只收录已在 npm 发布、有明确版本的插件**。因此只投 PR 不发 npm，插件会出现在列表页，却搜不到、也装不到市场里。
+
 本机默认 registry 是 `registry.npmmirror.com`，**镜像站不能发布新包**。
 
 ```bash
