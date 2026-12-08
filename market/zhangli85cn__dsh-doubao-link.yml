@@ -2,6 +2,7 @@ url: https://github.com/zhangli85cn/dsh-doubao-link
 name: zhangli85cn/dsh-doubao-link
 category: model
 icon: https://raw.githubusercontent.com/zhangli85cn/dsh-doubao-link/main/docs/assets/icon-180.png
+tarball: https://github.com/zhangli85cn/dsh-doubao-link/releases/download/v0.1.0/dsh-doubao-link-0.1.0.tgz
 description:
   en: Registers the locally signed-in Doubao CLI as a DSH main-model provider. Doubao models appear in the normal picker with a live catalog and per-model reasoning effort; replies stream over a pooled ACP session, pasted images are handed to Doubao's own file reader, and an optional reverse MCP bridge runs DSH tools under the host's approvals. No browser sign-in or separate credential storage.
   zh: 把本机已登录的豆包 CLI 注册成 DSH 主模型 provider。豆包模型出现在原生选择器里，目录实时读取并带各模型推理档位；回复经常驻 ACP 会话流式返回，粘贴的图片交给豆包自己的文件读取工具；可选反向 MCP 桥让 DSH 工具在宿主审批下执行。插件不含浏览器登录流程，也不另存凭据。
